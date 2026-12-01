@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navidad para Jhulieth 🎄</title>
+
+  <style>
+    :root {
+      --rojo: #a83246;
+      --verde: #174f3b;
+      --crema: #fff8eb;
+      --dorado: #e5bd70;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--crema);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at top, #28664d 0%, transparent 55%),
+        linear-gradient(145deg, #102d27, #173e32 55%, #3b2026);
+      text-align: center;
+    }
+
+    main {
+      width: min(940px, 92%);
+      margin: auto;
+      padding: 48px 0 56px;
+    }
+
+    .estrella {
+      color: var(--dorado);
+      font-size: 1.4rem;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: #ffe3a3;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+    }
+
+    .intro {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .calendario {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .dia {
+      min-height: 105px;
+      padding: 10px 4px;
+      border: 1px solid rgba(255, 227, 163, .65);
+      border-radius: 16px;
+      color: var(--crema);
+      background: linear-gradient(145deg, #a83246, #792b3c);
+      box-shadow: 0 6px 16px #071a1680;
+      font: inherit;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform .18s, filter .18s;
+    }
+
+    .dia:hover,
+    .dia:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+      filter: brightness(1.15);
+      outline: 2px solid var(--dorado);
+      outline-offset: 3px;
+    }
+
+    .dia small {
+      display: block;
+      margin-top: 6px;
+      color: #ffe3a3;
+      font: 0.8rem Arial, sans-serif;
+    }
+
+    .dia:disabled {
+      cursor: not-allowed;
+      filter: grayscale(.65);
+      opacity: .65;
+      transform: none;
+    }
+
+    .dia:disabled:hover {
+      transform: none;
+      filter: grayscale(.65);
+    }
+
+    .nota {
+      margin-top: 26px;
+      color: #f3d9b2;
+    }
+
+    dialog {
+      width: min(440px, 90%);
+      padding: 30px;
+      border: 2px solid var(--dorado);
+      border-radius: 22px;
+      color: #412b25;
+      background: var(--crema);
+      box-shadow: 0 20px 70px #0009;
+      text-align: center;
+    }
+
+    dialog::backdrop {
+      background: #071a16cc;
+    }
+
+    dialog h2 {
+      color: var(--rojo);
+    }
+
+    #sorpresa {
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .cerrar {
+      margin-top: 14px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--verde);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @media (min-width: 650px) {
+      .calendario {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .dia {
+        min-height: 120px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .calendario {
+        gap: 8px;
+      }
+
+      .dia {
+        min-height: 82px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="estrella">✦ ❄ ✦</div>
+    <h1>Para Jhulieth</h1>
+
+    <p class="intro">
+      Un calendario con 24 pequeñas sorpresas para la persona que hace
+      más bonita mi Navidad. Cada día podrás abrir una puerta nueva ❤️
+    </p>
+
+    <section
+      class="calendario"
+      id="calendario"
+      aria-label="Calendario de Navidad">
+    </section>
+
+    <p class="nota">Hecho con mucho amor, solo para ti 🎄</p>
+  </main>
+
+  <dialog id="ventana">
+    <h2 id="titulo"></h2>
+    <p id="sorpresa"></p>
+    <audio id="musica" loop preload="auto"></audio>
+    <br>
+    <button class="cerrar" id="cerrar">Cerrar ❤️</button>
+  </dialog>
+
+  <script>
+    // Cambia el año si quieres usar el calendario en otro diciembre.
+    const ANIO_CALENDARIO = 2026;
+
+    // Personaliza estos mensajes con recuerdos y detalles de ustedes.
+    const sorpresas = [
+      "feliz primer dia mi amor espero que cada dia sepas que te amo mas y mucho mucho mucho mash.",
+      "feliz primer mesh mi amooolll te amo enserio te amo mis dias se an puestos coloridos por ti y espero que shepas k solo seremos tu y yo en cada dia y cada noche te amo muchiiiiisimo y espero que podamos estar cada dia a dia juntos y amandonos mutuamente te amo amo amo muchoooo❤️❤️❤️❤️❤️❤️❤️",
+      "shosh unica para mi nadie te llega ni a un atomo de ti jhulieth.",
+      "espero que siempre sepas que estare para ti en cuanto mas me necesites",
+      "cada musica de amor me imagino a ti",
+      "me encanta como eres bien decidida y madura te amo un chingo joder",
+      "sabes el dia que te pedi ser novios ese dia aun lo recuerdo como si fuera ayer",
+      "seremos tu y yo cada dia juntos y mas unidos agarrandonos de la mano y siguiendo adelante en la vida",
+      "Gracias por hacer que hasta los días normales sean especiales.",
+      "tan siquiera si fuera tu ya me emonociono o me pongo nervioso",
+      "enserio te adoro preciosa y te adorare mas y mas como si fueras mi diosa y mi todo",
+      "Hoy te debo tu postre favorito (yo)",
+      "Una razón por la que te quiero: contigo puedo ser yo mismo.",
+      "si me dieran una rosa por cada vez que pasas en mi mente solo tendria una por k solo entraste en mi mente y ya nunca salistes",
+      "Me encanta cuando sos tu misma cuando reimos o te molesto jajja.",
+      "quisiera tener fotos de recuerdos ya para tenerlas en mi pantalla y en mi funda y nunca la quitaria",
+      "te tendre bien consentida cada dia mas y mas",
+      "Eres mi persona favorita y la unica que me importa.",
+      "Hoy hacemos algo tu elige🎁",
+      "Gracias por cada risa, cada conversación y que pueda ser yo mismo contigo",
+      "Vale mucho apra mi las llamadas de noche que hacemos de ves en cuando",
+      "Una cosa que sueño hacer contigo: [casarme, visitar paises y formar una familia].",
+      "un dia antes de navidad y en todo estos dias me haces tan pero tan feliz tenerte en mi vida",
+      "Feliz Navidad, Jhulieth. Mi regalo favorito siempre será compartirla contigo ❤️"
+    ];
+
+    const calendario = document.getElementById("calendario");
+    const ventana = document.getElementById("ventana");
+    const musica = document.getElementById("musica");
+
+    // La fecha se toma del dispositivo de quien visita la página.
+    const hoy = new Date();
+    const esDiciembreDelAnioElegido =
+      hoy.getFullYear() === ANIO_CALENDARIO && hoy.getMonth() === 11;
+
+    sorpresas.forEach((mensaje, indice) => {
+      const numero = indice + 1;
+      const boton = document.createElement("button");
+
+      const puertaDisponible =
+        esDiciembreDelAnioElegido && hoy.getDate() >= numero;
+
+      boton.className = "dia";
+      boton.type = "button";
+      boton.disabled = !puertaDisponible;
+
+      boton.setAttribute(
+        "aria-label",
+        puertaDisponible
+          ? `Abrir sorpresa del día ${numero}`
+          : `La sorpresa del día ${numero} todavía está cerrada`
+      );
+
+      boton.innerHTML = puertaDisponible
+        ? `${numero}<small>toca aquí ✨</small>`
+        : `${numero}<small>🔒 abre el ${numero} de diciembre</small>`;
+
+      boton.addEventListener("click", () => {
+        if (!puertaDisponible) return;
+
+        document.getElementById("titulo").textContent = `Día ${numero} 🎁`;
+        document.getElementById("sorpresa").textContent = mensaje;
+
+        // Detiene la canción anterior y carga la de esta puerta.
+        musica.pause();
+        musica.currentTime = 0;
+        musica.src =`s -  Harvey (Lyric Video).mp3 /1-${numero}.mp3`;
+        musica.src =`s -  Harvey (Lyric Video).mp3 /2-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /3-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /4-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /5-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /6-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /7-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /8-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /9-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /10-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /11-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /12-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /13-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /14-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /15-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /16-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /17-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /18-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /19-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /20-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /21-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /22-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /23-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /24-${numero}.mp3`;
+        musica.src =`s - Harvey (Lyric Video).mp3 /25-${numero}.mp3`;
+        ventana.showModal();
+
+        // El navegador puede requerir que la persona toque la puerta para reproducir audio.
+        musica.play().catch((error) => {
+          console.warn("No se pudo reproducir la música:", error);
+        });
+      });
+
+      calendario.appendChild(boton);
+    });
+
+    document.getElementById("cerrar").addEventListener("click", () => {
+      ventana.close();
+    });
+
+    // También detiene la música si se cierra con Escape.
+    ventana.addEventListener("close", () => {
+      musica.pause();
+      musica.currentTime = 0;
+      musica.removeAttribute("src");
+      musica.load();
+    });
+  </script>
+</body>
+</html>
